@@ -3,20 +3,19 @@
 - [Home](Home)
 - [Learner path](Learner-Path)
 
-### Start here
+### Understand
 
-- [Golden clean-machine quickstart](https://github.com/SujalChoudhari/Ember/blob/main/README.md#golden-clean-machine-lifecycle)
-- [Documentation index](https://github.com/SujalChoudhari/Ember/blob/main/docs/index.md)
+- [Concepts and architecture](Concepts-and-Architecture)
+- [Components](Components)
 
-### Understand Ember
+### Use
 
-- [Architecture and conceptual model](https://github.com/SujalChoudhari/Ember/blob/main/docs/architecture.md)
-- [Lifecycle, scopes, locks, and Blob behavior](https://github.com/SujalChoudhari/Ember/blob/main/docs/lifecycle-and-blobs.md)
+- [CLI guide](CLI-Guide)
+- [Operations and recovery](Operations-and-Recovery)
 
-### Build and inspect
+### Build and verify
 
-- [Build, package, and install](https://github.com/SujalChoudhari/Ember/blob/main/README.md#build-package-and-install)
-- [Versioned CLI reference](https://github.com/SujalChoudhari/Ember/blob/main/docs/cli-reference.md)
-- [Azure-shaped compatibility matrix](https://github.com/SujalChoudhari/Ember/blob/main/docs/azure-shaped-compatibility.md)
-- [Deployment and recovery guide](https://github.com/SujalChoudhari/Ember/blob/main/docs/deployment-and-recovery.md)
+- [Development and verification](Development-and-Verification)
+- [Repository README](https://github.com/SujalChoudhari/Ember/blob/main/README.md)
+- [CLI reference](https://github.com/SujalChoudhari/Ember/blob/main/docs/cli-reference.md)
 - [Open issues](https://github.com/SujalChoudhari/Ember/issues)

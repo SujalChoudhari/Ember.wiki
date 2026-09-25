@@ -1,47 +1,29 @@
 # Learner path
 
-This path moves from a working clean-machine run to Ember's conceptual model
-and then to the detailed contracts. Read the linked repository documents in
-order; they are versioned with the implementation and remain canonical.
+## 1. Run a clean local lifecycle
 
-## 1. Run the quickstart
+Start with [Home](Home), then run `make test`, `make build`, and `make smoke`. The smoke path creates a group and bucket, writes and reads a Blob, resets the state, and repeats the lifecycle in disposable storage.
 
-Begin with the [golden clean-machine lifecycle](https://github.com/SujalChoudhari/Ember/blob/main/README.md#golden-clean-machine-lifecycle).
-It shows the verified path through resource creation, Blob write/read, explicit
-reset, and repeat creation in disposable state.
+## 2. Learn the mental model
 
-Before that walkthrough, review the [requirements and build/package/install
-notes](https://github.com/SujalChoudhari/Ember/blob/main/README.md#requirements)
-if you are working from source.
+Read [Concepts and architecture](Concepts-and-Architecture). Pay attention to the platform/tenant/scope hierarchy, the shared operator boundary, SQLite versus file stores, and request identity.
 
-## 2. Build the mental model
+## 3. Learn each component
 
-Read [Architecture and conceptual model](https://github.com/SujalChoudhari/Ember/blob/main/docs/architecture.md)
-to see how the CLI and HTTP adapters reach the operator boundary, managers,
-domain models, and file persistence. It also describes state directories,
-scopes, request identity, idempotency, and recovery boundaries.
+Read [Components](Components) in order. For hands-on practice, create a tenant, group, bucket, workload, volume, and network; then inspect operations, audit, and metrics.
 
-## 3. Understand resource and Blob safety
+## 4. Operate safely
 
-Continue with [Lifecycle, scopes, locks, and safe
-deletions](https://github.com/SujalChoudhari/Ember/blob/main/docs/lifecycle-and-blobs.md).
-This guide covers the resource hierarchy, read-only inspection, locks, safe
-deletion, Blob integrity, quotas, bounded cleanup, and reset behavior.
+Use [CLI guide](CLI-Guide) for exact command shapes. Use [Operations and recovery](Operations-and-Recovery) to plan a deployment, inspect progress, choose an explicit recovery action, and understand queue/event failure handling.
 
-## 4. Inspect the interface
+## 5. Extend and verify
 
-Use the [versioned CLI reference](https://github.com/SujalChoudhari/Ember/blob/main/docs/cli-reference.md)
-for the complete command and flag contract. Then compare supported behavior and
-explicit non-goals in the [Azure-shaped compatibility
-matrix](https://github.com/SujalChoudhari/Ember/blob/main/docs/azure-shaped-compatibility.md).
+Read [Development and verification](Development-and-Verification), add a focused test, and run the full local gates. Do not describe planned components as implemented.
 
-## 5. Go deeper
+## Suggested exercises
 
-The [documentation index](https://github.com/SujalChoudhari/Ember/blob/main/docs/index.md)
-links to deployment, recovery, release evidence, queue/event behavior, and
-additional contributor material. Use the repository's own test, smoke, and
-evidence gates when validating changes.
-
-The wiki is a navigation layer, not a second command contract. If a link or
-summary becomes stale, the versioned `README.md` and `docs/` files take
-precedence.
+1. Create two tenants and prove that a scoped listing cannot read the other tenant’s resources.
+2. Create a group and bucket, write a Blob, verify it, read a range, and recover it using its SHA-256.
+3. Create a workload with a volume, inspect it, restart it, then perform confirmation-gated cleanup.
+4. Create a deployment document, run plan, apply it with request identity, inspect progress, and run an explicit recovery action.
+5. Run the release evidence script and read the generated bounded report.
